@@ -667,3 +667,65 @@ body.manual-body {
     gap: 12px;
   }
 }
+/* Navegación anclada: evita que la cabecera fija oculte los títulos. */
+html {
+  scroll-padding-top: 112px;
+}
+.lesson-folio,
+#prologo-doctrinal {
+  scroll-margin-top: 112px;
+}
+
+/* Etiqueta de archivo B.D.D. */
+.variant-photo-box {
+  position: relative;
+}
+.variant-photo-box::after {
+  content: "📎 B.D.D. // ARCHIVO 1953";
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 5px 8px 4px;
+  background: rgba(245, 239, 226, 0.96);
+  border: 1px solid #8c7f6a;
+  border-left: 3px solid var(--crayon-purple);
+  color: var(--ink-secondary);
+  font-family: var(--font-typewriter);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.35;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+
+/* Foco visible y navegación por teclado. */
+.nav-tab:focus-visible,
+.shelf-link:focus-visible,
+.footer-link:focus-visible {
+  outline: 3px solid var(--crayon-purple);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  html {
+    scroll-padding-top: 178px;
+  }
+  .lesson-folio,
+  #prologo-doctrinal {
+    scroll-margin-top: 178px;
+  }
+  .variant-photo-box::after {
+    right: 11px;
+    bottom: 11px;
+    font-size: 0.56rem;
+    padding: 4px 6px 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
